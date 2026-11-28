@@ -5,8 +5,14 @@ ARG GID=8200
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-    imagemagick tesseract-ocr tesseract-ocr-pol \
+    imagemagick tesseract-ocr tesseract-ocr-pol curl \
  && rm -rf /var/lib/apt/lists/*
+
+# Install dart-sass for compiling SCSS.
+ARG DART_SASS_VERSION=1.108.2
+RUN arch=$(dpkg --print-architecture | sed 's/amd64/x64/') && \
+    curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-${arch}.tar.gz" \
+    | tar xz -C /opt
 
 COPY requirements/requirements.txt requirements.txt
 

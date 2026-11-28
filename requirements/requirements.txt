@@ -1,6 +1,7 @@
 -i https://py.mdrn.pl/simple
 
 ## Python libraries
+jsmin==3.0.1
 merge3==0.0.13
 PyYAML==6.0
 Pillow==9.5.0
@@ -23,7 +24,6 @@ fnp-django-pagination==2.2.6
 django-gravatar2==1.4.4
 django-extensions==3.2.3
 django-bootstrap4==23.1
-libsasscompiler==0.1.9
 django-debug-toolbar==4.1.0
 django-admin-numeric-filter==0.1.9
 djangorestframework==3.14.0
@@ -33,3 +33,5 @@ django-admin-ordering==0.17
 django-reversion==5.0.6
 
 sentry-sdk==1.25.1
+
+ipython
