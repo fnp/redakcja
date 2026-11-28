@@ -14,7 +14,7 @@ Wikidata==0.7
 librarian==26.11
 
 ## Django
-Django==4.1.9
+Django==5.2.17
 psycopg2-binary
 fnpdjango==0.7
 django-pipeline==2.1.0
