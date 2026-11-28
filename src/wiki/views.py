@@ -16,6 +16,7 @@ from django.http import Http404, HttpResponse, HttpResponseForbidden, HttpRespon
 from django.middleware.gzip import GZipMiddleware
 from django.utils.decorators import decorator_from_middleware
 from django.utils.formats import localize
+from django.utils.timezone import localtime
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST, require_GET
 from django.shortcuts import get_object_or_404, render
@@ -110,7 +111,7 @@ def editor_readonly(request, slug, chunk=None, template_name='wiki/document_deta
 
     access_time = datetime.now()
     last_books = request.session.get("wiki_last_books", {})
-    last_books[slug, chunk.slug] = {
+    last_books[reverse(editor, args=[chunk.book.slug, chunk.slug])] = {
         'time': mktime(access_time.timetuple()),
         'title': chunk.book.title,
         }
@@ -369,11 +370,11 @@ def history(request, chunk_id):
                 "version": change.revision,
                 "description": change.description,
                 "author": change.author_str(),
-                "date": localize(change.created_at),
+                "date": localize(localtime(change.created_at)),
                 "publishable": change.publishable,
                 "tag": ',\n'.join(str(tag) for tag in change.tags.all()),
                 "published": _("Published") + ": " + \
-                    localize(change.publish_log.order_by('-book_record__timestamp')[0].book_record.timestamp) \
+                    localize(localtime(change.publish_log.order_by('-book_record__timestamp')[0].book_record.timestamp)) \
                     if change.publish_log.exists() else "",
             })
     return JSONResponse(changes)

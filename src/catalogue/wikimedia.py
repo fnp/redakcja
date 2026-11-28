@@ -1,6 +1,7 @@
 from urllib.parse import unquote
+from urllib.request import urlopen
 from django.core.files.base import ContentFile
-from cover.utils import get_wikimedia_data, URLOpener
+from cover.utils import get_wikimedia_data
 
 
 class WikiMedia:
@@ -70,7 +71,7 @@ class Downloadable:
         self.url = url
 
     def apply_to_field(self, obj, attname):
-        t = URLOpener().open(self.url).read()
+        t = urlopen(self.url).read()
         getattr(obj, attname).save(
             unquote(self.url.rsplit('/', 1)[-1]),
             ContentFile(t),

@@ -57,7 +57,7 @@ class FlickrTests(TestCase):
                 'title': 'Valdai IverskyMon asv2018 img47',
                 'author': 'A.Savin',
                 'source_url': 'https://commons.wikimedia.org/wiki/File:Valdai_IverskyMon_asv2018_img47.jpg',
-                'download_url': 'https://upload.wikimedia.org/wikipedia/commons/4/43/Valdai_IverskyMon_asv2018_img47.jpg',
+                'download_url': 'https://upload.wikimedia.org/wikipedia/commons/4/43/Valdai_IverskyMon_asv2018_img47.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
                 'license_url': 'http://artlibre.org/licence/lal/en',
                 'license_name': 'FAL'
             }
@@ -74,7 +74,7 @@ class FlickrTests(TestCase):
                 'title': 'Chłopiec w słomkowym kapeluszu',
                 'author': 'Mykoła Pymonenko',
                 'source_url': 'https://commons.wikimedia.org/wiki/File:Pymonenko_A_boy_in_a_straw_hat.jpg',
-                'download_url': 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Pymonenko_A_boy_in_a_straw_hat.jpg',
+                'download_url': 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Pymonenko_A_boy_in_a_straw_hat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
                 'license_url': 'https://pl.wikipedia.org/wiki/Domena_publiczna',
                 'license_name': 'domena publiczna'
             }

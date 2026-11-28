@@ -5,17 +5,16 @@ import csv
 from io import StringIO
 import json
 import re
-from urllib.request import FancyURLopener
+from urllib.request import build_opener, install_opener, urlopen
 from django.conf import settings
 import requests
 from wikidata.client import Client
 from catalogue.constants import WIKIDATA
 
 
-class URLOpener(FancyURLopener):
-    @property
-    def version(self):
-        return 'FNP Redakcja'
+opener = build_opener()
+opener.addheaders = [("User-Agent", "WolneLektury-Redakcja/1.0 (fundacja@wolnelektury.pl)")]
+install_opener(opener)
 
 
 class FlickrError(Exception):
@@ -29,7 +28,7 @@ def get_flickr_data(url):
     author_slug, img_id = m.group('author'), m.group('img')
     base_url = "https://www.flickr.com/photos/%s/%s/" % (author_slug, img_id)
     try:
-        html = URLOpener().open(url).read().decode('utf-8')
+        html = urlopen(url).read().decode('utf-8')
     except IOError:
         raise FlickrError('Error reading page')
     match = re.search(r'<a href="([^"]*)"[^>]* rel="license ', html)
@@ -77,7 +76,7 @@ def get_flickr_data(url):
 
 def get_wikimedia_data(url):
     file_name = url.rsplit('/', 1)[-1].rsplit(':', 1)[-1]
-    d = json.loads(URLOpener().open('https://commons.wikimedia.org/w/api.php?action=query&titles=File:{}&prop=imageinfo&iiprop=url|user|extmetadata&iimetadataversion=latest&format=json'.format(file_name)).read().decode('utf-8'))
+    d = json.loads(urlopen('https://commons.wikimedia.org/w/api.php?action=query&titles=File:{}&prop=imageinfo&iiprop=url|user|extmetadata&iimetadataversion=latest&format=json'.format(file_name)).read().decode('utf-8'))
 
     d = list(d['query']['pages'].values())[0]['imageinfo'][0]
     ext = d['extmetadata']
@@ -120,7 +119,7 @@ def get_mnw_data(url):
     d = list(
         csv.DictReader(
             StringIO(
-                URLOpener().open(
+                urlopen(
                     'https://cyfrowe-api.mnw.art.pl/api/object/{}/csv'.format(nr)
                 ).read().decode('utf-8')
             )

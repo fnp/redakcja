@@ -2,6 +2,7 @@
 # Copyright © Fundacja Nowoczesna Polska. See NOTICE for more information.
 #
 from io import BytesIO
+from urllib.request import urlopen
 from django.core.files.base import ContentFile
 from django.core.files.storage import FileSystemStorage
 from django.db import models
@@ -14,7 +15,6 @@ from PIL import Image as PILImage
 from librarian.dcparser import BookInfo
 from librarian.meta.types.person import Person
 from librarian.cover import make_cover
-from cover.utils import URLOpener
 
 
 class OverwriteStorage(FileSystemStorage):
@@ -152,5 +152,5 @@ class Image(models.Model):
 @receiver(post_save, sender=Image)
 def download_image(sender, instance, **kwargs):
     if instance.pk and not instance.file:
-        t = URLOpener().open(instance.download_url).read()
+        t = urlopen(instance.download_url).read()
         instance.file.save("%d.jpg" % instance.pk, ContentFile(t))

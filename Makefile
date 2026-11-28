@@ -27,13 +27,13 @@ test:
 
 .ONESHELL:
 test_full:
-	cd src
-	coverage run --branch --source='.' ./manage.py test --settings=redakcja.settings.test_full; true
-	coverage html -d ../htmlcov.new
-	rm -rf ../htmlcov
-	mv ../htmlcov.new ../htmlcov
-	coverage report
-	rm .coverage
+	mkdir -p htmlcov
+	UID=$(UID) GID=$(GID) $(TEST_COMPOSE) run --rm --build test sh -c '\
+	  python -Wall -m coverage run --branch --source=. \
+	    ./manage.py test --settings=redakcja.settings.test_full $(ARGS); s=$$?; \
+	  coverage report --skip-covered; coverage html -d /app/htmlcov; exit $$s'; \
+	status=$$?; $(TEST_COMPOSE) down; exit $$status
+
 
 
 shell:

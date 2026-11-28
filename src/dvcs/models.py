@@ -1,7 +1,6 @@
 # This file is part of FNP-Redakcja, licensed under GNU Affero GPLv3 or later.
 # Copyright © Fundacja Nowoczesna Polska. See NOTICE for more information.
 #
-from datetime import datetime
 import os.path
 from zlib import compress, decompress
 
@@ -11,6 +10,7 @@ from django.core.files.storage import FileSystemStorage
 from django.db import models, transaction
 from django.db.models.base import ModelBase
 from django.utils.text import format_lazy
+from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
 import merge3
 
@@ -85,7 +85,7 @@ class Change(models.Model):
         'self', models.SET_NULL, null=True, blank=True, default=None, verbose_name=_('merge parent'), related_name="merge_children")
 
     description = models.TextField(_('description'), blank=True, default='')
-    created_at = models.DateTimeField(editable=False, db_index=True, default=datetime.now)
+    created_at = models.DateTimeField(editable=False, db_index=True, default=now)
     publishable = models.BooleanField(_('approved'), default=False)
 
     class Meta:

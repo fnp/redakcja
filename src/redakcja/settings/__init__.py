@@ -313,6 +313,8 @@ LANGUAGES = [
 ]
 
 
+USE_TZ = True
+
 TEST_INTEGRATION = False
 
 
