@@ -342,7 +342,7 @@ def revision(request, chunk_id):
             {
                 'name': (p.user.first_name + ' ' + p.user.last_name) if p.user is not None else '?',
                 'gravatar': get_gravatar_url(p.user.email if p.user is not None else '-', size=26),
-                'since': p.since.strftime('%H:%M'),
+                'since': localtime(p.since).strftime('%H:%M'),
                 'active': p.active,
             }
             for p in Presence.get_current(request.session.session_key, doc)
