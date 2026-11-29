@@ -1,12 +1,12 @@
 # This file is part of FNP-Redakcja, licensed under GNU Affero GPLv3 or later.
 # Copyright © Fundacja Nowoczesna Polska. See NOTICE for more information.
 #
-import datetime
 import os.path
 from django.conf import settings
 import django.core.files.storage
 from django.db import migrations, models
 import django.db.models.deletion
+import django.utils.timezone
 import dvcs.models
 
 
@@ -37,7 +37,7 @@ class Migration(migrations.Migration):
                 ('author_email', models.CharField(blank=True, help_text='Used if author is not set.', max_length=128, null=True, verbose_name='author email')),
                 ('revision', models.IntegerField(db_index=True, verbose_name='revision')),
                 ('description', models.TextField(blank=True, default=b'', verbose_name='description')),
-                ('created_at', models.DateTimeField(db_index=True, default=datetime.datetime.now, editable=False)),
+                ('created_at', models.DateTimeField(db_index=True, default=django.utils.timezone, editable=False)),
                 ('publishable', models.BooleanField(default=False, verbose_name='publishable')),
                 ('data', models.FileField(storage=django.core.files.storage.FileSystemStorage(location=os.path.join(settings.MEDIA_ROOT, 'dvcs')), upload_to=dvcs.models.data_upload_to, verbose_name='data')),
                 ('author', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL, verbose_name='author')),

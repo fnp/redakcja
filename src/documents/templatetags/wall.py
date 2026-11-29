@@ -39,8 +39,7 @@ def changes_wall(user=None, max_len=None, day=None):
     if max_len is not None:
         qs = qs[:max_len]
     if day is not None:
-        next_day = day + timedelta(1)
-        qs = qs.filter(created_at__gte=day, created_at__lt=next_day)
+        qs = qs.filter(created_at__date=day)
     for item in qs:
         tag = 'stage' if item.tags.count() else 'change'
         chunk = item.tree
@@ -68,8 +67,7 @@ def image_changes_wall(user=None, max_len=None, day=None):
     if max_len is not None:
         qs = qs[:max_len]
     if day is not None:
-        next_day = day + timedelta(1)
-        qs = qs.filter(created_at__gte=day, created_at__lt=next_day)
+        qs = qs.filter(created_at__date=day)
     for item in qs:
         tag = 'stage' if item.tags.count() else 'change'
         image = item.tree
@@ -101,8 +99,7 @@ def published_wall(user=None, max_len=None, day=None):
     if max_len is not None:
         qs = qs[:max_len]
     if day is not None:
-        next_day = day + timedelta(1)
-        qs = qs.filter(timestamp__gte=day, timestamp__lt=next_day)
+        qs = qs.filter(timestamp__date=day)
     for item in qs:
         w = WallItem('publish')
         w.header = _('Publication')
@@ -122,8 +119,7 @@ def image_published_wall(user=None, max_len=None, day=None):
     if max_len is not None:
         qs = qs[:max_len]
     if day is not None:
-        next_day = day + timedelta(1)
-        qs = qs.filter(timestamp__gte=day, timestamp__lt=next_day)
+        qs = qs.filter(timestamp__date=day)
     for item in qs:
         w = WallItem('publish')
         w.header = _('Publication')

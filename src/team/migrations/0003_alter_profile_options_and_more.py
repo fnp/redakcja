@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="presence",
             name="until",
-            field=models.DateTimeField(db_index=True, default="1970-01-01"),
+            field=models.DateTimeField(db_index=True, default="1970-01-01 0:00Z"),
             preserve_default=False,
         ),
         migrations.AlterField(

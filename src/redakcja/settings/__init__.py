@@ -119,6 +119,8 @@ INSTALLED_APPS = (
 if DEBUG:
     INSTALLED_APPS += ('debug_toolbar',)
 
+FORMS_URLFIELD_ASSUME_HTTPS = True
+
 LOCALE_PATHS = [
     PROJECT_ROOT + "/locale-contrib",
 ]
@@ -138,7 +140,14 @@ STATICFILES_FINDERS = (
     'pipeline.finders.PipelineFinder',
 )
 
-STATICFILES_STORAGE = 'pipeline.storage.PipelineManifestStorage'
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage'
+    },
+    'staticfiles': {
+        'BACKEND': 'pipeline.storage.PipelineManifestStorage',
+    },
+}
 
 PIPELINE = {
     'JS_COMPRESSOR': 'pipeline.compressors.jsmin.JSMinCompressor',
@@ -291,7 +300,7 @@ PIPELINE = {
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 
-SESSION_SERIALIZER = 'django.contrib.sessions.serializers.PickleSerializer'
+SESSION_SERIALIZER = 'redakcja.serializer.JSONWithPickleFallbackSerializer'
 
 
 REST_FRAMEWORK = {

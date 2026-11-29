@@ -617,7 +617,7 @@ class BookMonthlyStats(models.Model):
         data = urlopen(url).read().decode('utf-16')
         lines = data.split('\n')[1:]
         for line in lines:
-            m = re.match('^/katalog/lektura/([^,./]+)\.html,', line)
+            m = re.match(r'^/katalog/lektura/([^,./]+)\.html,', line)
             if m is not None:
                 which = 'views_reader'
             else:

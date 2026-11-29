@@ -16,6 +16,7 @@ class MediaInsertTextInline(OrderableAdmin, admin.TabularInline):
 class PriceLevelInline(OrderableAdmin, admin.TabularInline):
     model = models.PriceLevel
     extra = 0
+    ordering_field = 'price'
 
 
 @admin.register(models.Site)

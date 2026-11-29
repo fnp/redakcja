@@ -2,36 +2,37 @@
 
 ## Python libraries
 jsmin==3.0.1
-merge3==0.0.13
-PyYAML==6.0
-Pillow==9.5.0
+merge3==1.0.0
+PyYAML==6.0.4
+Pillow==13.0.0
 oauth2
 httplib2 # oauth2 dependency
-python-slugify==8.0.1
-python-docx==0.8.11
-Wikidata==0.7
+python-slugify==9.2.0
+python-docx==1.2.0
+requests==2.34.2
+Wikidata==0.9
 
 librarian==26.11
 
 ## Django
-Django==4.1.9
-psycopg2-binary
-fnpdjango==0.7
-django-pipeline==2.1.0
-django-cas-ng==4.3.0
-sorl-thumbnail==12.9.0
-fnp-django-pagination==2.2.6
-django-gravatar2==1.4.4
-django-extensions==3.2.3
-django-bootstrap4==23.1
-django-debug-toolbar==4.1.0
+Django==5.2.19
+psycopg2-binary==2.9.13
+fnpdjango==0.8
+django-pipeline==4.1.0
+django-cas-ng==5.1.2
+sorl-thumbnail==13.5.0
+fnp-django-pagination==2.2.13
+django-gravatar2==1.4.5
+django-extensions==4.1
+django-bootstrap4==26.3
+django-debug-toolbar==8.0.0
 django-admin-numeric-filter==0.1.9
-djangorestframework==3.14.0
-django-filter==23.2
-django-modeltranslation==0.18.10
-django-admin-ordering==0.17
-django-reversion==5.0.6
+djangorestframework==3.18.3
+django-filter==26.2
+django-modeltranslation==0.20.6
+django-admin-ordering==0.23
+django-reversion==6.5.2
 
-sentry-sdk==1.25.1
+sentry-sdk==3.0.1
 
 ipython

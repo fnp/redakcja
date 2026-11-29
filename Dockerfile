@@ -1,4 +1,4 @@
-FROM python:3.10-slim-trixie AS base
+FROM python:3.12-slim-trixie AS base
 
 ARG UID=8200
 ARG GID=8200
