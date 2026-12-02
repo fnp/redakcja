@@ -12,10 +12,10 @@ python-docx==1.2.0
 requests==2.34.2
 Wikidata==0.9
 
-librarian==26.11
+librarian==26.12
 
 ## Django
-Django==5.2.19
+Django==5.2.20
 psycopg2-binary==2.9.13
 fnpdjango==0.8
 django-pipeline==4.1.0
@@ -33,6 +33,6 @@ django-modeltranslation==0.20.6
 django-admin-ordering==0.23
 django-reversion==6.5.2
 
-sentry-sdk==3.0.1
+sentry-sdk==3.0.2
 
 ipython
